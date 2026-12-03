@@ -137,3 +137,26 @@ Access is denied
 ## 附注
 
 如果本项目对您的生活/工作产生帮助，请给项目一个 Star ❤️
+
+
+## Architecture
+
+```
+astrbot-launcher/
+├── src/main/java/com/example/astrbot-launcher/
+│   ├── controller/     # REST endpoints
+│   ├── service/        # Business logic
+│   ├── repository/     # Data access (JPA)
+│   └── model/          # Domain entities
+├── src/test/           # Unit + integration tests
+└── docker/             # Dockerfiles & compose files
+```
+
+```mermaid
+graph LR
+  Client --> API[REST Controller]
+  API --> Service[Business Service]
+  Service --> Repo[Repository]
+  Repo --> DB[(Database)]
+  DB --> Cache[(Redis Cache)]
+```
